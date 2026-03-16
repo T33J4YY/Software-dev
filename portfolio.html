@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tochukwu Ozurumba — Software Developer · Fintech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy2: #0F2044;
+    --blue: #1055A8;
+    --blue-light: #3A87E4;
+    --cyan: #00C4CC;
+    --gold: #F2A93B;
+    --off-white: #F4F1EC;
+    --cream: #FAF8F4;
+    --text: #1A1A2E;
+    --muted: #5C6070;
+    --border: rgba(10,22,40,0.10);
+    --card-bg: #FFFFFF;
+    --section-alt: #F4F1EC;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,22,40,0.96);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--cyan);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: clamp(5rem, 10vw, 8rem) clamp(1.5rem, 8vw, 7rem);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,196,204,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,196,204,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16,85,168,0.35) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-glow-2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,196,204,0.12) 0%, transparent 70%);
+    bottom: 0; left: 20%;
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 780px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,196,204,0.12);
+    border: 1px solid rgba(0,196,204,0.3);
+    color: var(--cyan);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--cyan);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1.05;
+    color: #FFFFFF;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--cyan);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 580px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-chips {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7);
+    padding: 5px 12px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+  .hero-ctas {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .btn-primary {
+    background: var(--blue-light);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--cyan); transform: translateY(-2px); color: var(--navy); }
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.8);
+    padding: 14px 28px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--navy2);
+    border-top: 1px solid rgba(0,196,204,0.2);
+    border-bottom: 1px solid rgba(0,196,204,0.2);
+    display: flex; justify-content: center; flex-wrap: wrap;
+    gap: 0;
+  }
+  .stat-item {
+    padding: 2rem 3.5rem;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    flex: 1; min-width: 150px;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    display: block;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    color: var(--cyan);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 8vw, 7rem); }
+  .section-alt { background: var(--section-alt); }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.6rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 28px; height: 1px;
+    background: var(--blue);
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-intro {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(10,22,40,0.1); }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent-color, var(--blue));
+  }
+  .skill-card.accent-cyan::before { background: var(--cyan); }
+  .skill-card.accent-gold::before { background: var(--gold); }
+  .skill-card.accent-blue::before { background: var(--blue-light); }
+  .skill-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .skill-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--navy); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.75rem; }
+  .skill-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    background: var(--section-alt);
+    color: var(--blue);
+    border: 1px solid rgba(16,85,168,0.15);
+    padding: 3px 9px;
+    border-radius: 2px;
+  }
+
+  /* ── EXPERIENCE ── */
+  .timeline { position: relative; max-width: 860px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--blue), var(--cyan), transparent);
+  }
+  .timeline-item {
+    padding-left: 48px;
+    position: relative;
+    margin-bottom: 3.5rem;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: 0; top: 6px;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--navy);
+    border: 2px solid var(--blue-light);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .timeline-dot::after {
+    content: '';
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--cyan);
+  }
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--blue);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.3rem;
+  }
+  .timeline-header { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.3rem; }
+  .timeline-header h3 { font-size: 1.2rem; font-weight: 600; color: var(--navy); }
+  .timeline-company {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .timeline-stack {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 1rem;
+  }
+  .stack-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    background: rgba(16,85,168,0.08);
+    color: var(--blue);
+    border: 1px solid rgba(16,85,168,0.18);
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+  }
+  .achievements { list-style: none; }
+  .achievements li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 0.65rem;
+    font-size: 0.92rem;
+    color: #2D3349;
+    line-height: 1.6;
+  }
+  .achievements li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--cyan);
+    font-size: 0.75rem;
+    top: 3px;
+  }
+  .achievements li strong { color: var(--navy); font-weight: 600; }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(10,22,40,0.12); }
+  .project-banner {
+    height: 6px;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+  }
+  .project-body { padding: 1.75rem; }
+  .project-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+  .project-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+  .badge-research { background: rgba(0,196,204,0.1); color: #007A80; border: 1px solid rgba(0,196,204,0.25); }
+  .badge-prod { background: rgba(16,85,168,0.08); color: var(--blue); border: 1px solid rgba(16,85,168,0.2); }
+  .badge-data { background: rgba(242,169,59,0.1); color: #8A5E00; border: 1px solid rgba(242,169,59,0.25); }
+  .project-body h3 { font-size: 1.05rem; font-weight: 600; color: var(--navy); margin-bottom: 0.5rem; }
+  .project-body p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+  .project-metrics { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  .metric {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--blue);
+  }
+  .metric span { display: block; font-size: 1.15rem; font-weight: 600; color: var(--navy); font-family: 'DM Serif Display', serif; }
+
+  /* ── EDUCATION ── */
+  .edu-card {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 4px;
+    padding: 2.5rem;
+    max-width: 760px;
+    position: relative;
+    overflow: hidden;
+  }
+  .edu-card::after {
+    content: 'MSc AI';
+    position: absolute;
+    right: -20px; top: 20px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 7rem;
+    color: rgba(255,255,255,0.04);
+    letter-spacing: -0.04em;
+    pointer-events: none;
+  }
+  .edu-degree {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.25rem;
+  }
+  .edu-school { font-size: 0.9rem; color: var(--cyan); margin-bottom: 1.5rem; }
+  .edu-facts { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .edu-fact { font-size: 0.82rem; color: rgba(255,255,255,0.55); }
+  .edu-fact strong { display: block; color: #fff; font-size: 0.95rem; }
+  .edu-highlights { list-style: none; }
+  .edu-highlights li {
+    padding-left: 18px; position: relative;
+    font-size: 0.88rem; color: rgba(255,255,255,0.75);
+    margin-bottom: 0.55rem; line-height: 1.6;
+  }
+  .edu-highlights li::before { content: '▸'; position: absolute; left: 0; color: var(--cyan); font-size: 0.75rem; top: 3px; }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--navy);
+    text-align: center;
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 8vw, 7rem);
+  }
+  .contact-section .section-label { justify-content: center; color: var(--cyan); }
+  .contact-section .section-label::before { background: var(--cyan); }
+  .contact-section h2 { color: #fff; margin-bottom: 0.75rem; }
+  .contact-sub { color: rgba(255,255,255,0.5); margin-bottom: 2.5rem; }
+  .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8);
+    padding: 12px 22px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .contact-link:hover { background: rgba(0,196,204,0.12); border-color: var(--cyan); color: var(--cyan); }
+
+  /* ── FINTECH BADGE ── */
+  .fintech-tags {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 3rem;
+  }
+  .fintech-tag {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 10px 18px;
+    font-size: 0.82rem;
+    color: var(--navy);
+    font-weight: 500;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .fintech-tag .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); flex-shrink: 0; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060E1C;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    padding: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .stat-item { padding: 1.5rem 1.5rem; }
+    h1 { font-size: 2.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">TO / DEV</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for mid-level roles · UK-based</div>
+    <h1>Tochukwu<br><em>Ozurumba</em></h1>
+    <p class="hero-sub">Software Developer building ML-powered systems for Payments, Banking, Trading &amp; Insurtech. Python · TypeScript · MSc AI (Distinction, Aston).</p>
+    <div class="hero-chips">
+      <span class="chip">Python</span>
+      <span class="chip">TypeScript</span>
+      <span class="chip">TensorFlow</span>
+      <span class="chip">PyTest</span>
+      <span class="chip">SQL</span>
+      <span class="chip">Agile</span>
+      <span class="chip">NLP</span>
+      <span class="chip">Data Pipelines</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#experience" class="btn-primary">View Experience</a>
+      <a href="mailto:tochzurumba@gmail.com" class="btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <span class="stat-num">3+</span>
+    <span class="stat-label">Years in ML Dev</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">60%</span>
+    <span class="stat-label">Cycle Time Reduction</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">35%</span>
+    <span class="stat-label">Latency Optimised</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">85%+</span>
+    <span class="stat-label">Test Coverage</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">Dist.</span>
+    <span class="stat-label">MSc Predicted Grade</span>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Technical profile</div>
+  <h2>What I build with</h2>
+  <p class="section-intro">Focused stack for data-intensive fintech engineering — from pipeline architecture to production-grade testing and stakeholder-ready reporting.</p>
+
+  <div class="skills-grid">
+    <div class="skill-card accent-cyan reveal">
+      <div class="skill-icon" style="background:rgba(0,196,204,0.1);">🐍</div>
+      <h3>Python Engineering</h3>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem;">Primary language. End-to-end ML pipelines, automation scripts, data preprocessing and model serving.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">TensorFlow</span>
+        <span class="skill-tag">Scikit-learn</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">PyTest</span>
+      </div>
+    </div>
+    <div class="skill-card accent-blue reveal">
+      <div class="skill-icon" style="background:rgba(16,85,168,0.1);">⚡</div>
+      <h3>TypeScript / JavaScript</h3>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem;">Frontend and full-stack integration. Connecting ML model outputs to product UX workflows.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">Async</span>
+      </div>
+    </div>
+    <div class="skill-card accent-gold reveal">
+      <div class="skill-icon" style="background:rgba(242,169,59,0.1);">📊</div>
+      <h3>Data & Analytics</h3>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem;">SQL-first data modelling, automated validation pipelines, and stakeholder-facing dashboards.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Tableau</span>
+        <span class="skill-tag">Jupyter</span>
+        <span class="skill-tag">Matplotlib</span>
+      </div>
+    </div>
+    <div class="skill-card accent-cyan reveal">
+      <div class="skill-icon" style="background:rgba(0,196,204,0.1);">🤖</div>
+      <h3>ML & AI Systems</h3>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem;">Model training, hyperparameter optimisation, NLP evaluation (BLEU/ROUGE), edge deployment trade-offs.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Deep Learning</span>
+        <span class="skill-tag">NLP</span>
+        <span class="skill-tag">CNN</span>
+        <span class="skill-tag">XAI</span>
+        <span class="skill-tag">BLEU / ROUGE</span>
+      </div>
+    </div>
+    <div class="skill-card accent-blue reveal">
+      <div class="skill-icon" style="background:rgba(16,85,168,0.1);">🧪</div>
+      <h3>Testing & Quality</h3>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem;">PyTest suites for AI components and application logic. Regression detection, CI-ready pipelines.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">PyTest</span>
+        <span class="skill-tag">Integration Tests</span>
+        <span class="skill-tag">Unit Tests</span>
+        <span class="skill-tag">CI/CD</span>
+      </div>
+    </div>
+    <div class="skill-card accent-gold reveal">
+      <div class="skill-icon" style="background:rgba(242,169,59,0.1);">🔄</div>
+      <h3>Agile Delivery</h3>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem;">Sprint planning, technical documentation, stakeholder communication, cross-functional collaboration.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Scrum</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Tech Docs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="fintech-tags reveal">
+    <div class="fintech-tag"><span class="dot"></span> Payments & Banking</div>
+    <div class="fintech-tag"><span class="dot"></span> Trading & Capital Markets</div>
+    <div class="fintech-tag"><span class="dot"></span> Insurtech</div>
+    <div class="fintech-tag"><span class="dot"></span> Batch Processing Optimisation</div>
+    <div class="fintech-tag"><span class="dot"></span> Anomaly Detection Patterns</div>
+    <div class="fintech-tag"><span class="dot"></span> Regulated System Engineering</div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section-alt">
+  <div class="section-label">Career history</div>
+  <h2>Experience</h2>
+  <p class="section-intro">Measurable outcomes, not job descriptions. Every line quantified.</p>
+
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Jun 2022 – Sep 2025</div>
+      <div class="timeline-header">
+        <h3>Software Developer &amp; AI/ML Engineer</h3>
+        <span class="timeline-company">Takke, Port Harcourt</span>
+      </div>
+      <div class="timeline-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">TypeScript</span>
+        <span class="stack-tag">TensorFlow</span>
+        <span class="stack-tag">Scikit-learn</span>
+        <span class="stack-tag">PyTest</span>
+        <span class="stack-tag">SQL</span>
+        <span class="stack-tag">Tableau</span>
+        <span class="stack-tag">Agile</span>
+      </div>
+      <ul class="achievements">
+        <li>Architected Python ML data pipeline (ingestion → preprocessing → synthetic data → evaluation), <strong>cutting experiment setup from ~2 days to 4 hours</strong> — enabling reproducible, CI-ready experimentation at speed.</li>
+        <li>Shipped AI-powered product features end-to-end: model-serving in Python + TypeScript frontend integration, <strong>reducing manual analyst touchpoints by an estimated 40%</strong>.</li>
+        <li>Built PyTest automated test suite for AI and application modules — <strong>achieved &gt;85% code coverage</strong> on AI components, catching 3 critical regressions pre-production.</li>
+        <li>Developed NLP chatbot evaluation system (BLEU/ROUGE); iterated 6 model versions over 4 sprints, <strong>improving mean dialogue quality score 22%</strong> against internal benchmarks.</li>
+        <li>Created Tableau/Jupyter stakeholder dashboards — <strong>cut ad-hoc data requests to the engineering team by ~30%</strong> by giving non-technical users self-serve visibility.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Feb 2022 – Nov 2022</div>
+      <div class="timeline-header">
+        <h3>Data Analyst</h3>
+        <span class="timeline-company">Energy Commission of Nigeria, Abuja</span>
+      </div>
+      <div class="timeline-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">SQL</span>
+        <span class="stack-tag">Tableau</span>
+        <span class="stack-tag">Data Governance</span>
+      </div>
+      <ul class="achievements">
+        <li>Automated data validation checks using Python scripts — <strong>saved ~5 hours per reporting cycle</strong> of manual QA effort across structured datasets.</li>
+        <li>Designed SQL compliance dashboards tracking energy KPIs; <strong>adopted by 3 internal departments</strong> for monthly governance reporting.</li>
+        <li>Collaborated with QA/software teams to verify data transformations post-deployment — <strong>zero data integrity failures</strong> across 4 production releases.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Selected work</div>
+  <h2>Key Projects</h2>
+  <p class="section-intro">Dissertation research and production-grade features with measurable outcomes.</p>
+
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-banner"></div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-badge badge-research">MSc Dissertation</span>
+          <span style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--muted);">2025–2026</span>
+        </div>
+        <h3>Multi-Objective Optimisation for Edge AI</h3>
+        <p>Systematic hyperparameter study (learning rate, batch size) across ResNet18, MobileNetV2, SqueezeNet on CIFAR-10. Pareto-optimal analysis of accuracy vs. latency vs. memory — directly analogous to fintech batch processing cost constraints.</p>
+        <div class="project-metrics">
+          <div class="metric">
+            <span>35%</span>
+            Latency reduction
+          </div>
+          <div class="metric">
+            <span>&lt;2%</span>
+            Accuracy trade-off
+          </div>
+          <div class="metric">
+            <span>54</span>
+            Experiments run
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-banner" style="background:linear-gradient(90deg,var(--gold),#E8901A);"></div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-badge badge-prod">Production Feature</span>
+          <span style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--muted);">2023</span>
+        </div>
+        <h3>NLP Chatbot Evaluation Framework</h3>
+        <p>Designed and built an automated BLEU/ROUGE scoring pipeline for iterating on NLP chatbot quality. Enabled the team to benchmark model versions reproducibly across 4-sprint release cycles.</p>
+        <div class="project-metrics">
+          <div class="metric">
+            <span>22%</span>
+            Quality uplift
+          </div>
+          <div class="metric">
+            <span>6</span>
+            Model versions
+          </div>
+          <div class="metric">
+            <span>3×</span>
+            Faster iteration
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-banner" style="background:linear-gradient(90deg,#1B8A8F,var(--cyan));"></div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-badge badge-data">Data Engineering</span>
+          <span style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--muted);">2022–2024</span>
+        </div>
+        <h3>ML Experiment Pipeline Automation</h3>
+        <p>End-to-end Python pipeline: data ingestion, preprocessing, synthetic test data generation, model evaluation, and CI integration. Transformed an ad-hoc manual process into a fully repeatable engineering workflow.</p>
+        <div class="project-metrics">
+          <div class="metric">
+            <span>60%</span>
+            Cycle time saved
+          </div>
+          <div class="metric">
+            <span>85%+</span>
+            Test coverage
+          </div>
+          <div class="metric">
+            <span>3</span>
+            Regressions caught
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="section-alt">
+  <div class="section-label">Qualifications</div>
+  <h2>Education</h2>
+  <br>
+  <div class="edu-card reveal">
+    <div class="edu-degree">MSc Artificial Intelligence</div>
+    <div class="edu-school">Aston University, Birmingham · 2025–2026</div>
+    <div class="edu-facts">
+      <div class="edu-fact"><strong>Distinction</strong>Predicted Grade</div>
+      <div class="edu-fact"><strong>Machine Learning</strong>Core Module</div>
+      <div class="edu-fact"><strong>NLP · Deep Learning</strong>Specialisms</div>
+      <div class="edu-fact"><strong>XAI &amp; AI Ethics</strong>Research Focus</div>
+    </div>
+    <ul class="edu-highlights">
+      <li>Dissertation: Multi-Objective Optimisation for Edge AI — Pareto trade-off analysis (accuracy vs latency vs memory) across 3 CNN architectures, 54 experimental configs.</li>
+      <li>Research focus: Explainable AI (XAI), human-centred evaluation, deployment trade-offs for resource-constrained and regulated environments.</li>
+      <li>Coursework applying hypothesis testing, regression, classification, and deep learning to real-world datasets throughout the programme.</li>
+    </ul>
+  </div>
+
+  <br><br>
+  <div class="section-label">Certifications</div>
+  <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem;">
+    <div class="fintech-tag reveal"><span class="dot" style="background:var(--gold);"></span> Deep Learning Specialization — Coursera / deeplearning.ai (In Progress)</div>
+    <div class="fintech-tag reveal"><span class="dot" style="background:var(--cyan);"></span> Machine Learning with Python — IBM / Coursera</div>
+    <div class="fintech-tag reveal"><span class="dot" style="background:var(--blue-light);"></span> UX Design Certificate — Google / Coursera</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label">Get in touch</div>
+  <h2>Open to opportunities</h2>
+  <p class="contact-sub">Mid-level Software Developer roles in Payments, Banking, Trading &amp; Insurtech. UK-based, eligible to work.</p>
+  <div class="contact-links">
+    <a href="mailto:tochzurumba@gmail.com" class="contact-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      tochzurumba@gmail.com
+    </a>
+    <a href="tel:+447367334498" class="contact-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12 19.79 19.79 0 0 1 1.08 3.37 2 2 0 0 1 3.05 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 16z"/></svg>
+      +44 (0) 7367 334498
+    </a>
+    <a href="#" class="contact-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn Profile
+    </a>
+  </div>
+</section>
+
+<footer>
+  © 2025 Tochukwu Ozurumba · Software Developer · United Kingdom
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
